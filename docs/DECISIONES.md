@@ -46,3 +46,12 @@ Registro de supuestos razonables tomados cuando el pedido o las reglas dejaban u
 - El reset directo de un socio de un solo gimnasio cierra todas sus sesiones con `service_revoke_user_sessions`.
 - El proyecto usa `supabase/config.jsonc` (no `config.toml`). `minimum_password_length` queda en 8 y `password_requirements` en `letters_digits`, el piso de Auth. La clave definitiva de 10 caracteres la exige la Edge Function.
 - El rate limit de las Edge Functions vive hoy en memoria detras de la interfaz `RateLimiter`. **Pendiente antes de produccion:** cambiarlo por un contador persistente en la base de datos.
+
+## 2026-12-30 — Rutinas del socio
+
+- El nivel del socio se guarda en `profiles.training_level`. No cambia permisos: solo ordena primero las rutinas de ese nivel.
+- Los objetivos del filtro son fuerza, hipertrofia, resistencia y perdida de grasa. Las semillas locales tambien usan otros objetivos; esas rutinas aparecen cuando el filtro de objetivo esta en todos.
+- La lista se cachea en `shared_preferences` por `gym_id`. Si la red falla y hay cache, se muestra la ultima lista.
+- "Empezar entrenamiento" crea un `workout_logs` con la rutina. El registro serie a serie queda para la seccion de entrenamientos.
+- "Guardar como mi rutina" copia la rutina y sus ejercicios como rutina personal. La original no se modifica. La copia se puede editar.
+- Los ejercicios tienen `video_url` y ahora tambien `image_url` opcional.

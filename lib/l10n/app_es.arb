@@ -87,5 +87,60 @@
   "initialPasswordOnce": "Entrega esta contrasena una sola vez. No se volvera a mostrar.",
   "noMembersTitle": "Todavia no hay socios",
   "noMembersMessage": "Cuando des de alta a alguien, aparecera en esta lista.",
-  "backAction": "Volver"
+  "backAction": "Volver",
+  "routineSearchLabel": "Buscar",
+  "routineSearchHint": "Titulo, objetivo o descripcion",
+  "filterAll": "Todas",
+  "filterAllGoals": "Todos los objetivos",
+  "filterAllDurations": "Cualquier duracion",
+  "durationUpTo40": "Hasta 40 min",
+  "duration41to50": "41 a 50 min",
+  "duration51to60": "51 a 60 min",
+  "durationOver60": "Mas de 60 min",
+  "goalStrength": "Fuerza",
+  "goalHypertrophy": "Hipertrofia",
+  "goalEndurance": "Resistencia",
+  "goalFatLoss": "Perdida de grasa",
+  "routineMinutes": "{minutes} min",
+  "@routineMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "routineExerciseCount": "{count} ejercicios",
+  "@routineExerciseCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "routineFilterEmpty": "Ninguna rutina coincide con esos filtros.",
+  "routineDetailTitle": "Rutina",
+  "routineTitleLabel": "Titulo",
+  "routineDescriptionLabel": "Descripcion",
+  "routineExerciseMeta": "{sets} series · {reps} reps · {rest}s descanso",
+  "@routineExerciseMeta": {
+    "placeholders": {
+      "sets": { "type": "int" },
+      "reps": { "type": "int" },
+      "rest": { "type": "int" }
+    }
+  },
+  "startWorkoutAction": "Empezar entrenamiento",
+  "saveAsMineAction": "Guardar como mi rutina",
+  "editRoutineAction": "Editar mi rutina",
+  "saveRoutineAction": "Guardar cambios",
+  "workoutStarted": "Entrenamiento iniciado.",
+  "routineSaved": "Tu rutina se actualizo.",
+  "exerciseDetailTitle": "Ejercicio",
+  "exerciseMuscleLabel": "Musculo",
+  "exerciseEquipmentLabel": "Equipo",
+  "exerciseNoEquipment": "Sin equipo",
+  "exerciseVideoLabel": "Video",
+  "exerciseNoMedia": "Este ejercicio no tiene video ni imagen.",
+  "exerciseMediaError": "No pudimos mostrar la imagen.",
+  "decreaseSets": "Quitar una serie",
+  "increaseSets": "Agregar una serie",
+  "myLevelLabel": "Mi nivel",
+  "myLevelHelper": "Usamos tu nivel para ordenar las rutinas del gimnasio.",
+  "myLevelUnset": "Sin definir"
 }

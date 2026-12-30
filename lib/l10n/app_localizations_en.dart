@@ -275,4 +275,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backAction => 'Back';
+
+  @override
+  String get routineSearchLabel => 'Search';
+
+  @override
+  String get routineSearchHint => 'Title, goal, or description';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterAllGoals => 'All goals';
+
+  @override
+  String get filterAllDurations => 'Any duration';
+
+  @override
+  String get durationUpTo40 => 'Up to 40 min';
+
+  @override
+  String get duration41to50 => '41 to 50 min';
+
+  @override
+  String get duration51to60 => '51 to 60 min';
+
+  @override
+  String get durationOver60 => 'Over 60 min';
+
+  @override
+  String get goalStrength => 'Strength';
+
+  @override
+  String get goalHypertrophy => 'Hypertrophy';
+
+  @override
+  String get goalEndurance => 'Endurance';
+
+  @override
+  String get goalFatLoss => 'Fat loss';
+
+  @override
+  String routineMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String routineExerciseCount(int count) {
+    return '$count exercises';
+  }
+
+  @override
+  String get routineFilterEmpty => 'No routines match those filters.';
+
+  @override
+  String get routineDetailTitle => 'Routine';
+
+  @override
+  String get routineTitleLabel => 'Title';
+
+  @override
+  String get routineDescriptionLabel => 'Description';
+
+  @override
+  String routineExerciseMeta(int sets, int reps, int rest) {
+    return '$sets sets · $reps reps · ${rest}s rest';
+  }
+
+  @override
+  String get startWorkoutAction => 'Start workout';
+
+  @override
+  String get saveAsMineAction => 'Save as my routine';
+
+  @override
+  String get editRoutineAction => 'Edit my routine';
+
+  @override
+  String get saveRoutineAction => 'Save changes';
+
+  @override
+  String get workoutStarted => 'Workout started.';
+
+  @override
+  String get routineSaved => 'Your routine was updated.';
+
+  @override
+  String get exerciseDetailTitle => 'Exercise';
+
+  @override
+  String get exerciseMuscleLabel => 'Muscle';
+
+  @override
+  String get exerciseEquipmentLabel => 'Equipment';
+
+  @override
+  String get exerciseNoEquipment => 'No equipment';
+
+  @override
+  String get exerciseVideoLabel => 'Video';
+
+  @override
+  String get exerciseNoMedia => 'This exercise has no video or image.';
+
+  @override
+  String get exerciseMediaError => 'We could not show the image.';
+
+  @override
+  String get decreaseSets => 'Remove one set';
+
+  @override
+  String get increaseSets => 'Add one set';
+
+  @override
+  String get myLevelLabel => 'My level';
+
+  @override
+  String get myLevelHelper => 'We use your level to sort the gym routines.';
+
+  @override
+  String get myLevelUnset => 'Not set';
 }

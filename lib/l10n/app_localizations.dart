@@ -604,6 +604,234 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Volver'**
   String get backAction;
+
+  /// No description provided for @routineSearchLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar'**
+  String get routineSearchLabel;
+
+  /// No description provided for @routineSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Titulo, objetivo o descripcion'**
+  String get routineSearchHint;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get filterAll;
+
+  /// No description provided for @filterAllGoals.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los objetivos'**
+  String get filterAllGoals;
+
+  /// No description provided for @filterAllDurations.
+  ///
+  /// In es, this message translates to:
+  /// **'Cualquier duracion'**
+  String get filterAllDurations;
+
+  /// No description provided for @durationUpTo40.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta 40 min'**
+  String get durationUpTo40;
+
+  /// No description provided for @duration41to50.
+  ///
+  /// In es, this message translates to:
+  /// **'41 a 50 min'**
+  String get duration41to50;
+
+  /// No description provided for @duration51to60.
+  ///
+  /// In es, this message translates to:
+  /// **'51 a 60 min'**
+  String get duration51to60;
+
+  /// No description provided for @durationOver60.
+  ///
+  /// In es, this message translates to:
+  /// **'Mas de 60 min'**
+  String get durationOver60;
+
+  /// No description provided for @goalStrength.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuerza'**
+  String get goalStrength;
+
+  /// No description provided for @goalHypertrophy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hipertrofia'**
+  String get goalHypertrophy;
+
+  /// No description provided for @goalEndurance.
+  ///
+  /// In es, this message translates to:
+  /// **'Resistencia'**
+  String get goalEndurance;
+
+  /// No description provided for @goalFatLoss.
+  ///
+  /// In es, this message translates to:
+  /// **'Perdida de grasa'**
+  String get goalFatLoss;
+
+  /// No description provided for @routineMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes} min'**
+  String routineMinutes(int minutes);
+
+  /// No description provided for @routineExerciseCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} ejercicios'**
+  String routineExerciseCount(int count);
+
+  /// No description provided for @routineFilterEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna rutina coincide con esos filtros.'**
+  String get routineFilterEmpty;
+
+  /// No description provided for @routineDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutina'**
+  String get routineDetailTitle;
+
+  /// No description provided for @routineTitleLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Titulo'**
+  String get routineTitleLabel;
+
+  /// No description provided for @routineDescriptionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripcion'**
+  String get routineDescriptionLabel;
+
+  /// No description provided for @routineExerciseMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{sets} series · {reps} reps · {rest}s descanso'**
+  String routineExerciseMeta(int sets, int reps, int rest);
+
+  /// No description provided for @startWorkoutAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar entrenamiento'**
+  String get startWorkoutAction;
+
+  /// No description provided for @saveAsMineAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar como mi rutina'**
+  String get saveAsMineAction;
+
+  /// No description provided for @editRoutineAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar mi rutina'**
+  String get editRoutineAction;
+
+  /// No description provided for @saveRoutineAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get saveRoutineAction;
+
+  /// No description provided for @workoutStarted.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento iniciado.'**
+  String get workoutStarted;
+
+  /// No description provided for @routineSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu rutina se actualizo.'**
+  String get routineSaved;
+
+  /// No description provided for @exerciseDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio'**
+  String get exerciseDetailTitle;
+
+  /// No description provided for @exerciseMuscleLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Musculo'**
+  String get exerciseMuscleLabel;
+
+  /// No description provided for @exerciseEquipmentLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo'**
+  String get exerciseEquipmentLabel;
+
+  /// No description provided for @exerciseNoEquipment.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin equipo'**
+  String get exerciseNoEquipment;
+
+  /// No description provided for @exerciseVideoLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Video'**
+  String get exerciseVideoLabel;
+
+  /// No description provided for @exerciseNoMedia.
+  ///
+  /// In es, this message translates to:
+  /// **'Este ejercicio no tiene video ni imagen.'**
+  String get exerciseNoMedia;
+
+  /// No description provided for @exerciseMediaError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos mostrar la imagen.'**
+  String get exerciseMediaError;
+
+  /// No description provided for @decreaseSets.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar una serie'**
+  String get decreaseSets;
+
+  /// No description provided for @increaseSets.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar una serie'**
+  String get increaseSets;
+
+  /// No description provided for @myLevelLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi nivel'**
+  String get myLevelLabel;
+
+  /// No description provided for @myLevelHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'Usamos tu nivel para ordenar las rutinas del gimnasio.'**
+  String get myLevelHelper;
+
+  /// No description provided for @myLevelUnset.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin definir'**
+  String get myLevelUnset;
 }
 
 class _AppLocalizationsDelegate

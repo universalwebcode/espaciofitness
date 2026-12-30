@@ -152,6 +152,10 @@ insert into public.exercises (id, gym_id, name, muscle_group, equipment, is_glob
   ('e0000000-0000-4000-8000-000000000024', null, 'Face pull', 'hombros', 'polea', true),
   ('e0000000-0000-4000-8000-000000000025', null, 'Farmer carry', 'cuerpo completo', 'mancuernas', true);
 
+update public.exercises
+set video_url = 'https://example.com/sentadilla-trasera'
+where id = 'e0000000-0000-4000-8000-000000000001';
+
 -- 6 rutinas de gimnasio por tenant (2 por nivel).
 insert into public.routines (
   id, gym_id, owner_user_id, title, description, level, goal, estimated_minutes, is_published, is_gym_routine

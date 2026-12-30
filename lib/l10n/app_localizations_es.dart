@@ -277,4 +277,125 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backAction => 'Volver';
+
+  @override
+  String get routineSearchLabel => 'Buscar';
+
+  @override
+  String get routineSearchHint => 'Titulo, objetivo o descripcion';
+
+  @override
+  String get filterAll => 'Todas';
+
+  @override
+  String get filterAllGoals => 'Todos los objetivos';
+
+  @override
+  String get filterAllDurations => 'Cualquier duracion';
+
+  @override
+  String get durationUpTo40 => 'Hasta 40 min';
+
+  @override
+  String get duration41to50 => '41 a 50 min';
+
+  @override
+  String get duration51to60 => '51 a 60 min';
+
+  @override
+  String get durationOver60 => 'Mas de 60 min';
+
+  @override
+  String get goalStrength => 'Fuerza';
+
+  @override
+  String get goalHypertrophy => 'Hipertrofia';
+
+  @override
+  String get goalEndurance => 'Resistencia';
+
+  @override
+  String get goalFatLoss => 'Perdida de grasa';
+
+  @override
+  String routineMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String routineExerciseCount(int count) {
+    return '$count ejercicios';
+  }
+
+  @override
+  String get routineFilterEmpty => 'Ninguna rutina coincide con esos filtros.';
+
+  @override
+  String get routineDetailTitle => 'Rutina';
+
+  @override
+  String get routineTitleLabel => 'Titulo';
+
+  @override
+  String get routineDescriptionLabel => 'Descripcion';
+
+  @override
+  String routineExerciseMeta(int sets, int reps, int rest) {
+    return '$sets series · $reps reps · ${rest}s descanso';
+  }
+
+  @override
+  String get startWorkoutAction => 'Empezar entrenamiento';
+
+  @override
+  String get saveAsMineAction => 'Guardar como mi rutina';
+
+  @override
+  String get editRoutineAction => 'Editar mi rutina';
+
+  @override
+  String get saveRoutineAction => 'Guardar cambios';
+
+  @override
+  String get workoutStarted => 'Entrenamiento iniciado.';
+
+  @override
+  String get routineSaved => 'Tu rutina se actualizo.';
+
+  @override
+  String get exerciseDetailTitle => 'Ejercicio';
+
+  @override
+  String get exerciseMuscleLabel => 'Musculo';
+
+  @override
+  String get exerciseEquipmentLabel => 'Equipo';
+
+  @override
+  String get exerciseNoEquipment => 'Sin equipo';
+
+  @override
+  String get exerciseVideoLabel => 'Video';
+
+  @override
+  String get exerciseNoMedia => 'Este ejercicio no tiene video ni imagen.';
+
+  @override
+  String get exerciseMediaError => 'No pudimos mostrar la imagen.';
+
+  @override
+  String get decreaseSets => 'Quitar una serie';
+
+  @override
+  String get increaseSets => 'Agregar una serie';
+
+  @override
+  String get myLevelLabel => 'Mi nivel';
+
+  @override
+  String get myLevelHelper =>
+      'Usamos tu nivel para ordenar las rutinas del gimnasio.';
+
+  @override
+  String get myLevelUnset => 'Sin definir';
 }

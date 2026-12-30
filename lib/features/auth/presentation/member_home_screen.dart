@@ -5,9 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/app_bottom_nav.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../routines/presentation/member_nav.dart';
 import 'auth_controller.dart';
 
 class MemberHomeScreen extends ConsumerWidget {
@@ -43,36 +43,7 @@ class MemberHomeScreen extends ConsumerWidget {
           ],
         ),
       ),
-      bottomNavigationBar: AppBottomNav(
-        currentIndex: 0,
-        onDestinationSelected: (int index) {
-          if (index == 3) {
-            context.go('/perfil');
-          }
-        },
-        items: [
-          AppBottomNavItem(
-            icon: PhosphorIconsRegular.house,
-            selectedIcon: PhosphorIconsFill.house,
-            label: l10n.navHome,
-          ),
-          AppBottomNavItem(
-            icon: PhosphorIconsRegular.barbell,
-            selectedIcon: PhosphorIconsFill.barbell,
-            label: l10n.navRoutines,
-          ),
-          AppBottomNavItem(
-            icon: PhosphorIconsRegular.users,
-            selectedIcon: PhosphorIconsFill.users,
-            label: l10n.navMeetups,
-          ),
-          AppBottomNavItem(
-            icon: PhosphorIconsRegular.user,
-            selectedIcon: PhosphorIconsFill.user,
-            label: l10n.navProfile,
-          ),
-        ],
-      ),
+      bottomNavigationBar: const MemberNavBar(currentIndex: 0),
     );
   }
 }

@@ -14,6 +14,9 @@ import '../../features/auth/presentation/member_home_screen.dart';
 import '../../features/auth/presentation/profile_screen.dart';
 import '../../features/auth/presentation/reset_password_screen.dart';
 import '../../features/design_gallery/presentation/design_gallery_screen.dart';
+import '../../features/routines/presentation/exercise_detail_screen.dart';
+import '../../features/routines/presentation/routine_detail_screen.dart';
+import '../../features/routines/presentation/routines_list_screen.dart';
 import 'auth_refresh.dart';
 
 part 'app_router.g.dart';
@@ -61,6 +64,22 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: '/socio',
         builder: (context, state) => const MemberHomeScreen(),
+      ),
+      GoRoute(
+        path: '/socio/rutinas',
+        builder: (context, state) => const RoutinesListScreen(),
+      ),
+      GoRoute(
+        path: '/socio/rutinas/:routineId',
+        builder: (context, state) => RoutineDetailScreen(
+          routineId: state.pathParameters['routineId']!,
+        ),
+      ),
+      GoRoute(
+        path: '/socio/ejercicios/:exerciseId',
+        builder: (context, state) => ExerciseDetailScreen(
+          exerciseId: state.pathParameters['exerciseId']!,
+        ),
       ),
       GoRoute(
         path: '/admin',

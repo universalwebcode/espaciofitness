@@ -25,10 +25,10 @@ Todas usan `id` UUID (salvo `profiles.user_id` y la PK compuesta de `meetup_part
 | Tabla | Proposito |
 | --- | --- |
 | `gyms` | Tenant. `slug` unico, marca (`logo_url`, `primary_color`) y `is_active`. |
-| `profiles` | Perfil 1:1 con `auth.users`. |
+| `profiles` | Perfil 1:1 con `auth.users`. Incluye `training_level` opcional para ordenar rutinas. |
 | `memberships` | Union usuario-gimnasio. `unique(gym_id, user_id)`. Roles `member`/`admin`. Estados `active`/`suspended`/`invited`. |
 | `zones` | Zonas del gimnasio (CrossFit, pesas libres, cardio). |
-| `exercises` | Catalogo. `gym_id` NULL e `is_global = true`: catalogo global de solo lectura. Con `gym_id`: ejercicio propio del gimnasio. |
+| `exercises` | Catalogo. `gym_id` NULL e `is_global = true`: catalogo global de solo lectura. Con `gym_id`: ejercicio propio del gimnasio. Puede tener `video_url` e `image_url`. |
 | `routines` | Rutinas. `is_gym_routine = true`: creada por admin. `false`: rutina personal del socio. |
 | `routine_exercises` | Ejercicios de una rutina, con orden, series, repeticiones y descanso. |
 | `workout_logs` | Entrenamiento personal de un socio. |

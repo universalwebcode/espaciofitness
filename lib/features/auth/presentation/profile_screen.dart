@@ -10,7 +10,10 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/password_field.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/secondary_button.dart';
+import '../../../core/widgets/level_chip.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../routines/domain/routine_models.dart';
+import '../../routines/presentation/routines_providers.dart';
 import '../domain/auth_session_state.dart';
 import 'auth_controller.dart';
 
@@ -25,6 +28,53 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final TextEditingController _current = TextEditingController();
   final TextEditingController _next = TextEditingController();
   final TextEditingController _confirm = TextEditingController();
+  RoutineLevel? _trainingLevel;
+  bool _levelLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.microtask(_loadLevel);
+  }
+
+  Future<void> _loadLevel() async {
+    final String? userId = ref.read(authControllerProvider).userId;
+    if (userId == null) {
+      return;
+    }
+    try {
+      final level = await ref.read(routinesRepositoryProvider).fetchTrainingLevel(userId);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _trainingLevel = level.raw == null ? null : parseRoutineLevel(level.raw);
+        _levelLoaded = true;
+      });
+    } catch (_) {
+      if (mounted) {
+        setState(() => _levelLoaded = true);
+      }
+    }
+  }
+
+  Future<void> _saveLevel(RoutineLevel? level) async {
+    final String? userId = ref.read(authControllerProvider).userId;
+    if (userId == null) {
+      return;
+    }
+    setState(() => _trainingLevel = level);
+    try {
+      await ref.read(routinesRepositoryProvider).saveTrainingLevel(
+        userId: userId,
+        level: level?.name,
+      );
+    } catch (_) {
+      if (mounted) {
+        await _loadLevel();
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -57,6 +107,36 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ),
             ),
             const Gap(AppSpacing.md),
+            Text(l10n.myLevelLabel, style: Theme.of(context).textTheme.titleMedium),
+            const Gap(AppSpacing.xs),
+            Text(l10n.myLevelHelper),
+            const Gap(AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.xs,
+              children: [
+                ChoiceChip(
+                  label: Text(l10n.myLevelUnset),
+                  selected: _levelLoaded && _trainingLevel == null,
+                  onSelected: (_) => _saveLevel(null),
+                ),
+                ChoiceChip(
+                  label: Text(l10n.levelBeginner),
+                  selected: _trainingLevel == RoutineLevel.beginner,
+                  onSelected: (_) => _saveLevel(RoutineLevel.beginner),
+                ),
+                ChoiceChip(
+                  label: Text(l10n.levelIntermediate),
+                  selected: _trainingLevel == RoutineLevel.intermediate,
+                  onSelected: (_) => _saveLevel(RoutineLevel.intermediate),
+                ),
+                ChoiceChip(
+                  label: Text(l10n.levelAdvanced),
+                  selected: _trainingLevel == RoutineLevel.advanced,
+                  onSelected: (_) => _saveLevel(RoutineLevel.advanced),
+                ),
+              ],
+            ),
+            const Gap(AppSpacing.lg),
             Text(l10n.changePasswordTitle, style: Theme.of(context).textTheme.titleMedium),
             const Gap(AppSpacing.sm),
             PasswordField(label: l10n.currentPasswordLabel, controller: _current),
