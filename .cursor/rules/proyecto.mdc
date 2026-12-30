@@ -1,0 +1,51 @@
+---
+alwaysApply: true
+---
+Eres un ingeniero senior de Flutter y Supabase. Vamos a construir una app de fitness
+multi-gimnasio (multitenant) para Latinoamérica. Sigue estas reglas en TODO el proyecto.
+
+PRODUCTO
+- Cada gimnasio es un "tenant". Un usuario ingresa con el correo con el que el gimnasio
+  lo registró. Los datos de un gimnasio nunca deben ser visibles para otro.
+- Roles por gimnasio: member (socio), admin (administrador del gimnasio).
+- Funciones del socio: registrar entrenamientos y rutinas propias, ver rutinas creadas por
+  su gimnasio por nivel (principiante, intermedio, avanzado), y crear/unirse a "quedadas"
+  de entrenamiento con otros socios del mismo gimnasio (ej.: "Pierna mañana 10:00 en zona
+  CrossFit").
+- Funciones del admin: iniciar sesión como admin, ver y gestionar a sus socios (incluye
+  correos), crear rutinas para su gimnasio, moderar quedadas y ver métricas.
+
+STACK
+- Flutter 3.x (Dart 3), null safety, Material 3.
+- Estado: Riverpod (flutter_riverpod + riverpod_annotation).
+- Navegación: go_router con rutas protegidas por rol.
+- Backend: Supabase (supabase_flutter). Postgres con RLS, Auth, Edge Functions (Deno/TS), Realtime.
+- Modelos: freezed + json_serializable.
+- Arquitectura por funcionalidades (feature-first): lib/features/<feature>/{data,domain,presentation}.
+  Código compartido en lib/core (tema, config, utils, widgets comunes).
+- Idioma de la interfaz: español (LatAm) con internacionalización lista (flutter_localizations
+  + ARB). Deja el inglés preparado pero no obligatorio.
+
+SEGURIDAD (no negociable)
+- La service_role key NUNCA va en la app. Solo en Edge Functions.
+- Todo acceso a datos se protege con RLS filtrando por gym_id mediante membresías.
+- Los roles y el flag must_change_password van en app_metadata (no en user_metadata, que el
+  usuario puede editar).
+- Valida entradas en cliente y en servidor. No guardes contraseñas en texto plano en ninguna
+  tabla. No registres contraseñas en logs.
+
+CALIDAD
+- Código limpio, nombres claros, funciones pequeñas, sin lógica de negocio en widgets.
+- Manejo explícito de estados: cargando, vacío, error y éxito, en cada pantalla.
+- Tests: unitarios para lógica y de widgets para flujos críticos (login, cambio de clave).
+- Accesibilidad: tamaños táctiles mínimos 48 dp, contraste WCAG AA, soporte de texto grande,
+  etiquetas semánticas.
+- Configuración por entorno con --dart-define o un archivo .env ignorado por git.
+- Después de cada prompt: ejecuta `flutter analyze` y los tests, y corrige antes de continuar.
+
+CONFIGURACIÓN DE MARCA (nombre definido; el logo aún no)
+- Nombre de la app: "Espacio Fitness". Crea lib/core/config/app_config.dart con
+  `appName = 'Espacio Fitness'`, y un widget AppLogo que hoy muestra un wordmark de texto
+  "Espacio Fitness" y luego se podrá cambiar por un asset SVG. Nunca escribas el nombre de la app a mano en otros archivos.
+
+Cuando algo sea ambiguo, haz una suposición razonable, anótala en docs/DECISIONES.md y sigue.
